@@ -29,3 +29,53 @@
 - Once an entry is created, select one of the entries listed in the Homepage, and there should be a "Edit Entry" button at the top of the homepage
 - Clicking the "Edit Entry" button should take the user to the Entry page, with the content of that entry populated as well as the name of the entry
 - In this page, the user can write more things in the entry, and save it or cancel any changes
+
+# Dev Docs
+
+## High Level Overview
+- Instone is a developer journal app where they can create customized journals, and entries to write notes about their day-to-day activities or work
+- The text editor in Instone supports all Markdown syntax, and will save the journals and entries to the user's computer
+    - for 'win32' -> it will be stored in the 'App Data', 'Roaming', "Instone"
+    - for 'darwin' -> it will be stored in the 'Library', 'Application Support', "Instone"
+    - for 'linux' -> it will be stored in the '.config', "Instone"
+- Instone allows user to edit existing entries, as well as delete any entries or journals
+- Once an entry or journal is deleted, it CANNOT be retrieved back
+
+## Components
+### Sidebar
+- In charge of journal creation and customization
+
+### Header
+- Displays the name of the app, which is Instone alongside its icon
+
+### Homepage
+- Displays the list of entries associated to the selected journals
+- Displays the "Edit Entry" and "Create New Entry" button
+- Any entries that is saved from the Entry page will be displayed in the Homepage
+
+### Entry
+- Displays the text editor that supports Markdown, allows the user to input anything
+- Saving and discarding any changes of the entry
+- Allows user to name the entry that they are creating
+- Editing an entry will take the user back to the Entry page with the content from the previous state
+
+## Tech Stacks
+### Front-End
+- HTML, CSS, JavaScript
+
+### Back-End
+- Custom API calls
+- CodeMirror for Markdown parsing
+
+### Unit Testing
+- Jest
+
+### E2E Testing
+- Puppeteer
+
+### Documentation
+- JSDoc
+
+### Platform
+- Electron JS Application (desktop-application)
+
